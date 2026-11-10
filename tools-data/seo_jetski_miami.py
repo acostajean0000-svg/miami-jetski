@@ -130,9 +130,9 @@ t = re.sub(r'(<h3[^>]*>Highest rated right now</h3>\s*<ul[^>]*>).*?(</ul>)', lam
 t = re.sub(r'Across these listings: [\d,]+ reviews, average rating [\d.]+ out of 5\.', 'Across these listings: %s reviews, average rating %.1f out of 5.' % (format(tot_rev, ','), avg), t, 1)
 # FAQ visible
 if '<!-- SEO-JS:faq -->' in t:
-    t = re.sub(r'<!-- SEO-JS:faq -->.*?<!-- /SEO-JS:faq -->', faq_html, t, 1, flags=re.S)
+    t = re.sub(r'<!-- SEO-JS:faq -->.*?<!-- /SEO-JS:faq -->', lambda m: faq_html, t, 1, flags=re.S)
 else:
-    t = re.sub(r'<div class="faq" style="margin-top:20px">.*?</details> </div>', faq_html, t, 1, flags=re.S)
+    t = re.sub(r'<div class="faq" style="margin-top:20px">.*?</details>\s*</div>', lambda m: faq_html, t, 1, flags=re.S)
 # JSON-LD: Product agregado -> ItemList; FAQ regenerado
 def ld(m):
     try: j = json.loads(m.group(1))

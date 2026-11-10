@@ -129,9 +129,9 @@ t = re.sub(r'(<h3[^>]*>Mejor valorados ahora mismo</h3>\s*<ul[^>]*>).*?(</ul>)',
 t = re.sub(r'En conjunto acumulan [\d.,]+ reseñas, con una valoración media de [\d.,]+ sobre 5\.', 'En conjunto acumulan %s reseñas, con una valoración media de %s sobre 5.' % (format(tot_rev, ',').replace(',', '.'), ('%.1f' % avg).replace('.', ',')), t, 1)
 # FAQ visible
 if '<!-- SEO-JS:faq -->' in t:
-    t = re.sub(r'<!-- SEO-JS:faq -->.*?<!-- /SEO-JS:faq -->', faq_html, t, 1, flags=re.S)
+    t = re.sub(r'<!-- SEO-JS:faq -->.*?<!-- /SEO-JS:faq -->', lambda m: faq_html, t, 1, flags=re.S)
 elif '<div class="faq"' in t:
-    t = re.sub(r'<div class="faq" style="margin-top:20px">.*?</details> </div>', faq_html, t, 1, flags=re.S)
+    t = re.sub(r'<div class="faq" style="margin-top:20px">.*?</details>\s*</div>', lambda m: faq_html, t, 1, flags=re.S)
 else:
     t = t.replace('</div></section><footer>', '</div></section><section><div class="wrap" style="max-width:760px"> <h2>Preguntas frecuentes sobre jet ski en Miami</h2> ' + faq_html + ' </div></section><footer>', 1)
 t = t.replace('Dónde están estos motos acuáticas', 'Dónde están estas motos acuáticas')
