@@ -1416,3 +1416,15 @@ JS con `node --check` y JSON-LD antes de escribir.
 - En vivo: home (filtros, URL, búsqueda vacía, orden por precio, "Show more", modal), Cancún con `fhdn-mxn`, fichas, landings, ES, paginación, 404: correcto.
 - **Error propio corregido**: en /miami-jet-ski-rentals (EN/ES) la FAQ visible no se había reemplazado (regex esperaba un espacio y había salto de línea): seguía la antigua con "$99 for 30 minutes" mientras el JSON-LD llevaba la nueva. Scripts `seo_jetski_miami*.py` corregidos; ahora 7 visibles = 7 en JSON-LD.
 - FAQPage vs texto visible en todo el sitio: 20 páginas de zona tenían preguntas en JSON-LD que no se ven (quitadas del JSON-LD) y 16 páginas tenían un FAQPage sin ninguna pregunta visible (bloque eliminado). Regla: el FAQPage solo puede contener preguntas visibles en la página.
+
+## Tema claro (vista previa, 29 nov 2026)
+- El dueño quiere los colores de jetskirentalmiamibeach.com: arena #F7F3EC, tinta #0B1B2B / #3C4B5B, coral #D63A16 (botones), mar #0A6B74 (acentos), blanco en tarjetas; tipografías Bricolage Grotesque (títulos) + Figtree (texto); mapa Esri claro.
+- `tools-data/light_theme.py origen.html destino.html [--noindex]` convierte una página. Generada **/home-preview** (`home-preview.html`, noindex) a partir de index.html; la home real NO se ha tocado. Pendiente de aprobación antes de aplicar a home EN/ES y al resto del sitio (zonas, landings, fichas y blog usan otras plantillas: revisar cada una).
+
+## Tema claro aplicado a todo el sitio (29 nov 2026)
+- Paleta de jetskirentalmiamibeach.com en 11.425 páginas: arena #F7F3EC, tinta #0B1B2B/#3C4B5B, coral #D63A16 (botones de reserva), mar #0A6B74 (acentos), tarjetas blancas; Bricolage Grotesque + Figtree; mapa Esri claro; manifest.json actualizado.
+- Script `tools-data/light_theme.py` (idempotente; marca `light-theme-v1`). **Tras regenerar páginas** (tools-gen-*.py) ejecutar `python3 tools-data/light_theme.py all` al final, porque los generadores siguen escribiendo el CSS oscuro.
+- `operator.css` (caché inmutable de 1 año) → nuevo `operator.v2.css` (con su regla de cabecera en vercel.json); las 10.622 fichas apuntan al nuevo. JS de zona renombrados: `zone-en.4e4262ad.js`, `zone-es.d349f297.js`.
+- No convertidas a propósito (marca propia): partners, miami-bloom-bar-flowers, xtreme-car-rental-punta-cana (EN/ES).
+- Para revertir: bk_pre_light_theme.tgz en la carpeta de trabajo de la sesión (HTML, operator.css, js, vercel.json, manifest.json).
+- No se pudo comprobar visualmente antes de desplegar (sin navegador local): revisar en vivo contraste de tarjetas, mapa, ventanas del mapa y modal.
