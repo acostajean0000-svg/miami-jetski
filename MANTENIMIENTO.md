@@ -1438,3 +1438,8 @@ JS con `node --check` y JSON-LD antes de escribir.
 - Validado: JS inline y JSON-LD de las 11.425 páginas, 129.952 enlaces internos, orden de socios en la home. Copia previa: `bk_pre_theme_v2.tgz` (carpeta de trabajo de la sesión).
 - Flujo tras regenerar páginas: generadores → `tools-fix-modal-foot.py` → `fh_apply_html.py run` → `light_theme.py all` → `contrast_audit.js` en una página de cada tipo → `validate_site.py`.
 - Pendiente (no hecho, falta decisión): 142 títulos de landings con "From $N" antiguo (p. ej. "Miami Boat Rentals & Charters From $5"; el mínimo real en datos es $20-28); frases sin verificar de la franja de confianza ("Licensed & Verified", "7-day Support").
+
+## Carga de operadores más rápida en móvil (4 dic 2026)
+- Problema: la home esperaba `operators-top.json` (89 KB gz) además de `data/miami.json` (27 KB gz) para pintar, mientras un `prefetch` bajaba a la vez `operators-slim.json` (650 KB gz), que además se procesaba (3,3 MB) nada más pintar.
+- Home EN/ES: se pinta en cuanto llega el JSON de la zona inicial; `operators-top.json` se fusiona después sin repintar; quitado el `prefetch`; en móvil (<900 px), ahorro de datos o 2g/3g el dataset completo espera 4 s tras el primer pintado, o se pide al momento si el usuario cambia de zona o entra al buscador (`window._needFull`). En escritorio no cambia.
+- Copias previas: `index.pre-mobilefast.html`, `es-index.pre-mobilefast.html` (carpeta de trabajo de la sesión).

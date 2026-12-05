@@ -46,7 +46,6 @@ if(consent==='1'){consent='all';localStorage.setItem('cookie_consent','all');}el
   <link rel="canonical" href="https://miamijetskiboatrentals.com/es/">
 <link rel="preload" href="/operators-top.json" as="fetch" type="application/json" crossorigin="anonymous">
 <link rel="preload" href="/data/miami.json" as="fetch" type="application/json" crossorigin="anonymous">
-<link rel="prefetch" href="/operators-slim.json" as="fetch" type="application/json" crossorigin="anonymous">
   
   <link rel="alternate" hreflang="es" href="https://miamijetskiboatrentals.com/es/">
   
@@ -1233,6 +1232,7 @@ function filterCat(cat, btn) {
   pushDL('filter_category', {category: cat});
 }
 function filterZone(zone, btn) {
+  if (window._needFull) window._needFull();
   _userMovedMap = false;
       activeZone = zone;
   if(nearMeActive){ nearMeActive=false; userLat=userLng=null; const nb=document.getElementById('nearMeBtn'); if(nb){nb.classList.remove('active');nb.innerHTML='📍 Cerca de mí';} }
@@ -2197,21 +2197,38 @@ function fetchOperators(retry) {
   const signal = _fetchController.signal;
   const cacheOpt = retry ? {cache:'no-cache'} : {};
   // Try slim JSON first (no desc field, ~68KB smaller); fall back to full JSON
+  var _fullP = null;
   var _loadFull = function() {
-    return fetch('/operators-slim.json', {signal, ...cacheOpt})
+    if (_fullP) return _fullP;
+    return _fullP = fetch('/operators-slim.json', {signal, ...cacheOpt})
       .then(r => r.ok ? r : fetch('/operators.json', {signal, ...cacheOpt}).then(r2 => { if(!r2.ok) throw new Error('HTTP '+r2.status); return r2; }))
       .then(r => r.json())
       .then(data => { window._fullLoaded = true; _applyLoadedData(data); });
   };
+  // carga completa bajo demanda (cambio de zona, búsqueda)
+  window._needFull = function() { if (!window._fullLoaded) _loadFull().catch(function(){}); };
   // Fase 1 = muestra global (top) + la zona inicial completa (por defecto Miami), para que la lista inicial salga entera
   var _z0 = String(window._preloadZone || (typeof activeZone !== 'undefined' ? activeZone : '') || '').replace(/[^a-z0-9-]/g, '');
   if (_z0 === 'keys') _z0 = 'keywest';
   var _zoneFetch = (_z0 && _z0 !== 'all' && _z0 !== 'florida') ? fetch('/data/' + _z0 + '.json', {signal, ...cacheOpt}).then(r => r.ok ? r.json() : []).catch(() => []) : Promise.resolve([]);
-  Promise.all([fetch('/operators-top.json', {signal, ...cacheOpt}).then(r => { if(!r.ok) throw new Error('top '+r.status); return r.json(); }), _zoneFetch])
-    .then(function(res) { var seen = {}, out = []; (Array.isArray(res[1]) ? res[1] : []).concat(res[0]).forEach(function(o) { if (o && o.id && !seen[o.id]) { seen[o.id] = 1; out.push(o); } }); return out; })
+  var _topP = fetch('/operators-top.json', {signal, ...cacheOpt}).then(r => { if(!r.ok) throw new Error('top '+r.status); return r.json(); });
+  var _slowDev = (function(){ var c = navigator.connection || {}; return window.innerWidth < 900 || !!c.saveData || /2g|3g/.test(c.effectiveType || ''); })();
+  var _schedFull = function() {
+    var go = function() { if (window._fullLoaded) return; if ('requestIdleCallback' in window) requestIdleCallback(function(){ _loadFull().catch(function(){}); }, {timeout: 2500}); else _loadFull().catch(function(){}); };
+    if (_slowDev) setTimeout(go, 4000); else go();
+  };
+  var _zoneOnly = false;
+  _zoneFetch.then(function(z) { if (Array.isArray(z) && z.length) { _zoneOnly = true; return z; } return _topP; })
     .then(data => { _applyLoadedData(data);
-      if ('requestIdleCallback' in window) requestIdleCallback(() => _loadFull(), {timeout: 2500});
-      else setTimeout(_loadFull, 200);
+      if (_zoneOnly) _topP.then(function(top) {
+        if (window._fullLoaded || !Array.isArray(top)) return;
+        var seen = {}, add = [], ex = window._expandOp; allOperators.forEach(function(o){ seen[o.id] = 1; });
+        top.forEach(function(o) { if (!o || !o.id || seen[o.id]) return; seen[o.id] = 1;
+          if (typeof o.price !== 'number') { var s = String(o.price || '').replace(/[^0-9.]/g,''); o.price = s ? parseFloat(s) || 0 : 0; }
+          if (!o.zl) o.zl = ''; if (!o.addr) o.addr = ''; if (ex) ex(o); add.push(o); });
+        if (add.length) allOperators = allOperators.concat(add);
+      }).catch(function(){});
+      _schedFull();
     })
     .catch(() => _loadFull())
     .catch(e => {
@@ -2225,6 +2242,7 @@ function fetchOperators(retry) {
 }
 document.addEventListener('DOMContentLoaded', () => {
   fetchOperators();
+  var _si = document.getElementById('searchInput'); if (_si) _si.addEventListener('focus', function(){ if (window._needFull) window._needFull(); }, {once:true});
   // Mobile sticky CTA: show when hero leaves viewport
   const heroEl = document.getElementById('hero');
   const ctaBar = document.getElementById('mobCtaBar');

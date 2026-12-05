@@ -777,7 +777,6 @@ if(consent==='1'){consent='all';localStorage.setItem('cookie_consent','all');}el
 <link rel="prefetch" href="/vendor/leaflet/leaflet.markercluster.js">
 <link rel="preload" href="/operators-top.json" as="fetch" type="application/json" crossorigin="anonymous">
 <link rel="preload" href="/data/miami.json" as="fetch" type="application/json" crossorigin="anonymous">
-<link rel="prefetch" href="/operators-slim.json" as="fetch" type="application/json" crossorigin="anonymous">
   <link rel="preconnect" href="https://server.arcgisonline.com">
   
 <style id="nav-dd-style">.nav-dd{position:relative}.nav-dd-btn{background:none;border:0;color:var(--text-muted);font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;padding:0}.nav-dd-btn:hover,.nav-dd.open .nav-dd-btn{color:var(--teal)}.nav-dd-panel{display:none;position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%);background:#FFFFFF;border:1px solid rgba(10,107,116,.18);border-radius:14px;padding:18px 22px;box-shadow:0 18px 40px rgba(7,28,44,.16);z-index:1100;grid-template-columns:repeat(3,minmax(160px,1fr));gap:4px 28px;min-width:600px}.nav-dd-panel::before{content:"";position:absolute;top:-18px;left:0;right:0;height:18px}.nav-dd:hover .nav-dd-panel,.nav-dd:focus-within .nav-dd-panel,.nav-dd.open .nav-dd-panel{display:grid}.nav-dd-col h4{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:.66rem;letter-spacing:1.2px;text-transform:uppercase;color:#3C4B5B;margin:0 0 8px}.nav-dd-col a{display:block;padding:5px 0;font-size:.86rem;font-weight:500;text-transform:none;letter-spacing:0;color:#0B1B2B}.nav-dd-col a:hover{color:var(--teal)}.nav-dd-all{grid-column:1/-1;border-top:1px solid rgba(11,27,43,.08);margin-top:10px;padding-top:12px;text-transform:none!important;letter-spacing:0!important;color:var(--teal)!important}.zone-tabs .zone-extra,.cat-tabs .cat-extra{display:none!important}.more-sel{background:rgba(10,107,116,.08);border:1px solid rgba(10,107,116,.25);color:#0A6B74;border-radius:50px;padding:7px 12px;font-size:.8rem;font-weight:600;cursor:pointer;flex:0 0 auto}.more-sel.on{background:var(--teal);color:#fff;border-color:var(--teal)}.dest-group{margin-top:26px;text-align:left}.dest-group h3{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:1.05rem;color:#0B1B2B;margin:0 0 12px}</style><style id="light-theme-overrides">/* light-theme-v2 */body{background:#F7F3EC;color:#0B1B2B}.op-book,.btn-book,.btn-primary,.featured-btn,.deal-book-btn,.map-popup-btn,.cmp-book-btn,.cmp-book,.fav-op-book,.nav-cta,.mob-cta-bar a,.mobile-book-bar a,.sticky-cta .btn,.fh-open,#loadMoreBtn button,.es-btn:not(.es-sec),.pp-book,.lp-book,.card .book,.bc-book{background:#D63A16!important;background-image:none!important;color:#fff!important;border-color:#D63A16!important}.op-book:hover,.btn-book:hover,.btn-primary:hover,.featured-btn:hover,.deal-book-btn:hover,.nav-cta:hover{background:#B8300F!important}.op-card,.deal-card,.loc-card,.faq-item,.rv-card,.featured-banner,.card,.rel-card,.book-card{box-shadow:0 18px 40px -22px rgba(7,28,44,.35)}.cat-tab.active,.zone-tab.active,.cat-chip.active,.mp-cat-chip.active,.map-chip.active,.cat-nav-pill.active,.pg.cur{background:#0A6B74!important;color:#fff!important;border-color:#0A6B74!important}.cat-tab.active *,.zone-tab.active *{color:#fff!important}.cat-tab,.cat-tab .cat-label,.zone-tab{color:#0B1B2B}.zone-tab{border-color:rgba(11,27,43,.18);background:#fff}.map-toggle-btn,.map-toggle-btn .btn-text{background:#0A6B74!important;color:#fff!important}.teal,.logo span,.nav-logo span,.hl{color:#0A6B74}h1,h2,h3,h4{letter-spacing:-.01em}.fh-modal-close,.fh-modal-title{color:#fff!important}.fh-modal-foot{background:#F7F3EC!important;color:#0B1B2B!important}.fh-modal-foot a{color:#0A6B74!important}#fhUnavailable,#fhUnavailable h3,#fhUnavailable p{color:#0B1B2B!important}.nearme-btn,.near-btn,.near-me-btn{background:#0A6B74!important;background-image:none!important;color:#fff!important;box-shadow:0 3px 14px rgba(10,107,116,.3)!important}img{background-color:transparent}/* lt-home */.nav{position:sticky;display:flex;align-items:center;justify-content:center;gap:12px}.nav-inner{flex:1 1 auto;min-width:0}.nav .lang-switch{flex:0 0 auto;margin-left:0}.hero{padding-top:36px}@media(max-width:1100px){.hamburger{display:block!important}.trust-bar{display:none}}@media(max-width:768px){.hero{padding-top:20px}}@media(max-width:600px){.nav{padding:0 12px;gap:8px}.nav .logo{font-size:.86rem;min-width:0;flex:1 1 auto;overflow:hidden}.nav .logo>div:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nav .logo-icon{flex:0 0 auto}.nav .lang-switch{font-size:.68rem}.nav .lang-switch a,.nav .lang-switch span{padding:3px 6px}}.nearme-btn{align-self:flex-start}.op-card-img .fav-toggle{top:auto;bottom:9px}.op-card-img .compare-toggle{top:auto;bottom:9px;right:auto;left:49px}</style></head>
@@ -1322,6 +1321,7 @@ function filterCat(cat, btn) {
   pushDL('filter_category', {category: cat});
 }
 function filterZone(zone, btn) {
+  if (window._needFull) window._needFull();
   _userMovedMap = false;
       activeZone = zone;
   if(nearMeActive){ nearMeActive=false; userLat=userLng=null; const nb=document.getElementById('nearMeBtn'); if(nb){nb.classList.remove('active');nb.innerHTML='📍 Near Me';} }
@@ -2400,22 +2400,38 @@ function fetchOperators(retry) {
   // Try slim JSON first (no desc field, ~68KB smaller); fall back to full JSON
   // Fase 1: subconjunto ligero (~82KB) para pintar de inmediato.
   // Fase 2: dataset completo en segundo plano, sin bloquear el primer render.
+  var _fullP = null;
   var _loadFull = function() {
-    return fetch('./operators-slim.json', {signal, ...cacheOpt})
+    if (_fullP) return _fullP;
+    return _fullP = fetch('./operators-slim.json', {signal, ...cacheOpt})
       .then(r => r.ok ? r : fetch('./operators.json', {signal, ...cacheOpt}).then(r2 => { if(!r2.ok) throw new Error('HTTP '+r2.status); return r2; }))
       .then(r => r.json())
       .then(data => { window._fullLoaded = true; _applyLoadedData(data); });
   };
+  // carga completa bajo demanda (cambio de zona, búsqueda)
+  window._needFull = function() { if (!window._fullLoaded) _loadFull().catch(function(){}); };
   // Fase 1 = muestra global (top) + la zona inicial completa (por defecto Miami), para que la lista inicial salga entera
   var _z0 = String(window._preloadZone || (typeof activeZone !== 'undefined' ? activeZone : '') || '').replace(/[^a-z0-9-]/g, '');
   if (_z0 === 'keys') _z0 = 'keywest';
   var _zoneFetch = (_z0 && _z0 !== 'all' && _z0 !== 'florida') ? fetch('/data/' + _z0 + '.json', {signal, ...cacheOpt}).then(r => r.ok ? r.json() : []).catch(() => []) : Promise.resolve([]);
-  Promise.all([fetch('./operators-top.json', {signal, ...cacheOpt}).then(r => { if(!r.ok) throw new Error('top '+r.status); return r.json(); }), _zoneFetch])
-    .then(function(res) { var seen = {}, out = []; (Array.isArray(res[1]) ? res[1] : []).concat(res[0]).forEach(function(o) { if (o && o.id && !seen[o.id]) { seen[o.id] = 1; out.push(o); } }); return out; })
+  var _topP = fetch('./operators-top.json', {signal, ...cacheOpt}).then(r => { if(!r.ok) throw new Error('top '+r.status); return r.json(); });
+  var _slowDev = (function(){ var c = navigator.connection || {}; return window.innerWidth < 900 || !!c.saveData || /2g|3g/.test(c.effectiveType || ''); })();
+  var _schedFull = function() {
+    var go = function() { if (window._fullLoaded) return; if ('requestIdleCallback' in window) requestIdleCallback(function(){ _loadFull().catch(function(){}); }, {timeout: 2500}); else _loadFull().catch(function(){}); };
+    if (_slowDev) setTimeout(go, 4000); else go();
+  };
+  var _zoneOnly = false;
+  _zoneFetch.then(function(z) { if (Array.isArray(z) && z.length) { _zoneOnly = true; return z; } return _topP; })
     .then(data => { _applyLoadedData(data);
-      // el dataset completo entra despues del primer render
-      if ('requestIdleCallback' in window) requestIdleCallback(() => _loadFull(), {timeout: 2500});
-      else setTimeout(_loadFull, 200);
+      if (_zoneOnly) _topP.then(function(top) {
+        if (window._fullLoaded || !Array.isArray(top)) return;
+        var seen = {}, add = [], ex = window._expandOp; allOperators.forEach(function(o){ seen[o.id] = 1; });
+        top.forEach(function(o) { if (!o || !o.id || seen[o.id]) return; seen[o.id] = 1;
+          if (typeof o.price !== 'number') { var s = String(o.price || '').replace(/[^0-9.]/g,''); o.price = s ? parseFloat(s) || 0 : 0; }
+          if (!o.zl) o.zl = ''; if (!o.addr) o.addr = ''; if (ex) ex(o); add.push(o); });
+        if (add.length) allOperators = allOperators.concat(add);
+      }).catch(function(){});
+      _schedFull();
     })
     .catch(() => _loadFull())
     .catch(e => {
@@ -2429,6 +2445,7 @@ function fetchOperators(retry) {
 }
 document.addEventListener('DOMContentLoaded', () => {
   fetchOperators();
+  var _si = document.getElementById('searchInput'); if (_si) _si.addEventListener('focus', function(){ if (window._needFull) window._needFull(); }, {once:true});
   // Mobile sticky CTA: show when hero leaves viewport
   const heroEl = document.getElementById('hero');
   const ctaBar = document.getElementById('mobCtaBar');
