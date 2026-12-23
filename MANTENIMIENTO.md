@@ -1450,3 +1450,12 @@ JS con `node --check` y JSON-LD antes de escribir.
 - Home EN/ES: no se muestra "Loading operators…" si ya hay tarjetas, y el primer pintado del JS no repinta si las 12 son las mismas (sin parpadeo). Zonas y landings: su JS sustituye el bloque al llegar los datos (sin cambios de JS).
 - Sin tarjetas al ejecutar (no tocadas): es/everglades-airboat-tours, es/miami-exotic-cars, es/snorkel-tours, es/sunset-cruises, es/yacht-charters.
 - **Repetir tras cambiar datos o regenerar páginas** (último paso, después de light_theme.py): `node tools-data/prerender_cards.js . --list lista.txt`. Copia previa: `bk_pre_prerender.tgz`.
+
+## Seis mejoras de velocidad (23 dic 2026)
+- **Mapa (home EN):** quitado el `prefetch` de Leaflet. El mapa ya era diferido (en móvil no se carga hasta "View Map"); lo único que se bajaba de más era ese prefetch (~51 KB gz).
+- **Fotos (home EN):** `thumbUrl` usa la misma transformación que la home ES (`resize=width:480/quality=value:75/auto_image`), ya cacheada en Filestack. Antes calidad 90.
+- **Carga diferida de fotos (home EN):** prioridad solo a las 4 primeras tarjetas; el resto `loading="lazy"` (la ES ya lo hacía).
+- **Enlaces "View details" (home EN):** se carga `/slug-map/miami.js` (5,6 KB gz) al abrir; el global `/slug-map.js` (133 KB gz) solo junto con el catálogo completo (`window._loadSlugFull`) o si la URL trae `zone`/`q`/`cat`. `prerender_cards.js` ahora inyecta el mapa global al pre-pintar, así las tarjetas del HTML ya llevan el enlace.
+- **Tipografías:** las 32 páginas que usaban Google Fonts cargan ahora `/fonts/*.woff2` (Figtree y Bricolage Grotesque variables, licencia OFL, de @fontsource) con `@font-face` en línea (`<style id="local-fonts">`); cabecera inmutable en vercel.json. El resto del sitio nunca cargó esas fuentes (usa las del sistema).
+- **Fichas (10.636):** el calendario de FareHarbor pasa de `src` a `data-fh-src` y un script (`/*fh-defer*/`) lo carga al verse, al primer scroll/toque, con `#fh-avail`, o a los 2,5 s de terminar la carga. Si se regeneran fichas hay que repetirlo. Enlaces de referido y `asn` por moneda intactos.
+- Copias: `index.pre-speed6.html`, `bk_pre_fonts.tgz`, `bk_pre_fhdefer.tgz`.

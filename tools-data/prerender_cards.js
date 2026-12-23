@@ -27,7 +27,8 @@ function one(file) {
     if (!m) return done([file, 'contenido inesperado en el contenedor']);
     // la página se ejecuta SIN el bloque anterior, para capturar lo que pinta el JS
     let html = (src.slice(0, start) + rest.slice(m[0].length)).replace(/<script([^>]*?)\ssrc="(\/[^"]+\.js)"([^>]*)><\/script>/g, (mm, x, s) => { const p = ROOT + s.slice(1); return fs.existsSync(p) ? '<script>' + fs.readFileSync(p, 'utf8').replace(/<\/script>/gi, '<\\/script>') + '</script>' : mm; });
-    html = html.replace(/<head[^>]*>/i, x => x + STUB);
+    const slug = (/_OP_SLUG_MAP/.test(src) && fs.existsSync(ROOT + 'slug-map.js')) ? '<script>' + fs.readFileSync(ROOT + 'slug-map.js', 'utf8') + '</script>' : '';   // para que las tarjetas lleven "View details"
+    html = html.replace(/<head[^>]*>/i, x => x + STUB + slug);
     let dom;
     try {
       dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: new VirtualConsole(), url: 'https://miamijetskiboatrentals.com/' + file.replace(/index\.html$/, '').replace(/\.html$/, ''),

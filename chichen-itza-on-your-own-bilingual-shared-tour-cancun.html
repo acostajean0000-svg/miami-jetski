@@ -72,7 +72,7 @@
     </div>
     <div class="section fh-widget" id="fh-avail">
       <h2>Check Availability & Book</h2>
-      <iframe referrerpolicy="strict-origin-when-cross-origin" src="https://fareharbor.com/embeds/book/amigotourscancunusd/items/657436/?asn=fhdn&asn-ref=miamistylerentals&ref=miamistylerentals&bookable-only=yes&full-items=yes&marketplace=yes&flow=no&branding=no" loading="lazy" title="Book Chichen Itza on your own - Bilingual Shared Tour"></iframe>
+      <iframe referrerpolicy="strict-origin-when-cross-origin" data-fh-src="https://fareharbor.com/embeds/book/amigotourscancunusd/items/657436/?asn=fhdn&asn-ref=miamistylerentals&ref=miamistylerentals&bookable-only=yes&full-items=yes&marketplace=yes&flow=no&branding=no" loading="lazy" title="Book Chichen Itza on your own - Bilingual Shared Tour"></iframe>
       <div class="fh-fallback"><strong>Calendar not loading?</strong> <a data-fh-price="50" class="fh-open" href="https://fareharbor.com/embeds/book/amigotourscancunusd/items/657436/?asn=fhdn&asn-ref=miamistylerentals&ref=miamistylerentals&bookable-only=yes&full-items=yes&marketplace=yes&flow=no&branding=no" target="_blank" rel="noopener nofollow sponsored">📅 Open booking →</a></div>
     </div>
     <div class="section">
@@ -188,5 +188,6 @@ window.addEventListener('popstate',function(){var m=document.getElementById('fhM
   },true);
 })();
 </script>
+<script>/*fh-defer*/(function(){var f=document.querySelector('iframe[data-fh-src]');if(!f)return;var d=!1;function go(){if(d)return;d=!0;f.src=f.getAttribute('data-fh-src');f.removeAttribute('data-fh-src');}if(location.hash==='#fh-avail')return go();if('IntersectionObserver' in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){go();o.disconnect();}},{rootMargin:'200px'}).observe(f);else return go();['scroll','touchstart','pointerdown','keydown'].forEach(function(v){addEventListener(v,go,{once:!0,passive:!0});});var w=function(){setTimeout(go,2500);};if(document.readyState==='complete')w();else addEventListener('load',w);})();</script>
 </body>
 </html>
