@@ -1466,3 +1466,10 @@ JS con `node --check` y JSON-LD antes de escribir.
 - Home EN/ES en móvil o conexión lenta: el catálogo completo (y el índice global de enlaces) ya no entra por temporizador a los 4 s; entra 0,6 s después del primer gesto (scroll, toque, tecla) o al cambiar de zona / buscar. Escritorio igual que antes.
 - Contraste AA: `.section-tag` y cifras con degradado más oscuros (también en `HOME` de light_theme.py). `#qvPhoto` con ancho/alto y sin `src=""`.
 - No tocado: 25 KB de imágenes, tamaño del DOM, cachés de 7 KB. Copias: `sw.pre-psi.js`, `index.pre-psi.html`, `es-index.pre-psi.html`.
+
+## Color orientado a reserva (23 dic 2026)
+- Home EN/ES: botón coral en el hero (`.hero-cta` → `#operators`; en ES además el botón del buscador pasa a coral); "View Map" flotante en blanco con borde (mar solo cuando el mapa está activo). En `HOME` de light_theme.py.
+- 229 landings: etiqueta "From $X" de la foto y `.price-pill` en blanco/tinta en vez de verde (`LANDING`, bloque `/* lt-landing */`).
+- 10.609 fichas: cabecera en una línea en móvil ≤480 px (se oculta "Home"; el logo ya enlaza a la home) (`FICHA`, bloque `/* lt-ficha */`). `_ovr()` añade estos bloques al convertir páginas nuevas.
+- Pendiente de decisión: "👥 up to N" (dato de relleno `pax`) en tarjetas de landings.
+- 23 dic: quitado "👥 up to N" (dato de relleno `pax`) de las tarjetas y ventanas del mapa de 229 landings (plantilla JS y tarjetas pre-pintadas). Se dejan 19 fichas artesanales con "Capacity" propia. Copia: bk_pre_pax.tgz.

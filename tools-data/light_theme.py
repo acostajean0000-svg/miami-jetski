@@ -271,7 +271,7 @@ OVR = ('/* %s */body{background:%s;color:%s}'
 
 # Solo portada (EN/ES): barra de navegación en el flujo (ya no tapa la franja de confianza), idioma dentro de la barra,
 # hamburguesa visible entre 901 y 1100 px, y corazón / comparar abajo para no tapar las etiquetas de la foto.
-HOME = ('/* lt-home */.section-tag{color:#07545B}.hp-fact-value strong,.hp-authority h2{background-image:linear-gradient(135deg,#0A6B74,#07545B)!important}.nav{position:sticky;display:flex;align-items:center;justify-content:center;gap:12px}'
+HOME = ('/* lt-home */.hero-cta{display:inline-flex;align-items:center;gap:8px;background:#D63A16;color:#fff!important;font-family:\'Bricolage Grotesque\',\'Figtree\',sans-serif;font-weight:800;font-size:1rem;padding:14px 30px;border-radius:50px;margin:0 0 26px;text-decoration:none;box-shadow:0 10px 24px -10px rgba(214,58,22,.6)}.hero-cta:hover{background:#B8300F}.hero-bw-btn{background:#D63A16!important;background-image:none!important;color:#fff!important}.hero-bw-btn:hover{background:#B8300F!important}body .map-toggle-btn{background:#fff!important;color:#0B1B2B!important;border:1.5px solid rgba(10,107,116,.55)!important}body .map-toggle-btn .btn-text{background:transparent!important;color:#0B1B2B!important}body .map-toggle-btn.map-active{background:#0A6B74!important;border-color:#0A6B74!important}body .map-toggle-btn.map-active .btn-text{color:#fff!important}@media(max-width:768px){.hero p{margin-bottom:18px}}.section-tag{color:#07545B}.hp-fact-value strong,.hp-authority h2{background-image:linear-gradient(135deg,#0A6B74,#07545B)!important}.nav{position:sticky;display:flex;align-items:center;justify-content:center;gap:12px}'
         '.nav-inner{flex:1 1 auto;min-width:0}.nav .lang-switch{flex:0 0 auto;margin-left:0}.hero{padding-top:36px}'
         '@media(max-width:1100px){.hamburger{display:block!important}.trust-bar{display:none}}'
         '@media(max-width:768px){.hero{padding-top:20px}}'
@@ -281,8 +281,12 @@ HOME = ('/* lt-home */.section-tag{color:#07545B}.hp-fact-value strong,.hp-autho
         '.nearme-btn{align-self:flex-start}.op-card-img .fav-toggle{top:auto;bottom:9px}.op-card-img .compare-toggle{top:auto;bottom:9px;right:auto;left:49px}')
 
 
+FICHA = '/* lt-ficha */@media(max-width:480px){nav .nav-logo{font-size:.95rem;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}nav .nav-links{gap:12px;font-size:.8rem;white-space:nowrap;flex:0 0 auto}nav .nav-links a:first-child{display:none}}'   # cabecera de las fichas en una sola línea en móvil
+LANDING = '/* lt-landing */.card .tag{background:rgba(255,255,255,.94)!important;color:#0B1B2B!important;box-shadow:0 2px 8px rgba(7,28,44,.18)}.price-pill{background:#fff!important;border-color:rgba(11,27,43,.18)!important;color:#0B1B2B!important}'
+
+
 def _ovr(t):
-    return OVR + (HOME if ('class="trust-bar"' in t and 'id="navbar"' in t) else '')
+    return OVR + (HOME if ('class="trust-bar"' in t and 'id="navbar"' in t) else '') + (FICHA if ('class="nav-logo"' in t and re.search(r'/operator(\.v\d+)?\.css', t)) else '') + (LANDING if '.card .tag{' in t else '')
 
 
 def _fonts(t):

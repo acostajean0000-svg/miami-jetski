@@ -1289,7 +1289,7 @@ window.addEventListener('popstate',function(){var m=document.getElementById('fhM
         '<div class="mp-popup-body">'+
         '<div class="mp-popup-name">'+(op.name||'').slice(0,80)+'</div>'+
         '<div class="mp-popup-meta"><span class="mp-popup-rating">⭐ '+(op.rating||'4.7')+' ('+(op.reviews||'100')+'+)</span><span class="mp-popup-price">'+(op.price?'$'+op.price+'+':'Ver precios')+'</span></div>'+
-        ((function(){var t=[];var em=(window.CAT_EMOJI&&window.CAT_EMOJI[op.cat])||'';if(op.badge)t.push((em?em+' ':'')+op.badge);if(op.zl)t.push('📍 '+op.zl);if(op.pax)t.push('👥 hasta '+op.pax);return t.length?'<div class="mp-popup-tags">'+t.join(' · ')+'</div>':'';})())+(distance?'<div class="mp-popup-distance">📍 '+distance+'</div>':'')+
+        ((function(){var t=[];var em=(window.CAT_EMOJI&&window.CAT_EMOJI[op.cat])||'';if(op.badge)t.push((em?em+' ':'')+op.badge);if(op.zl)t.push('📍 '+op.zl);return t.length?'<div class="mp-popup-tags">'+t.join(' · ')+'</div>':'';})())+(distance?'<div class="mp-popup-distance">📍 '+distance+'</div>':'')+
         '<div class="mp-popup-actions">'+
         ((op.link&&op.link.indexOf('http')===0)?'<a href="'+op.link+'" target="_blank" rel="noopener" class="mp-popup-btn">⚡ Reservar</a>':'<a href="/'+slug+'" class="mp-popup-btn">Ver detalles</a>')+
         '<a href="'+directionsUrl+'" target="_blank" rel="noopener" class="mp-popup-btn secondary" onclick="if(window.gtag)gtag(\'event\',\'map_directions\',{op_id:\''+op.id+'\'})">🧭</a>'+
