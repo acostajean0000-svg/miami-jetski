@@ -1443,3 +1443,10 @@ JS con `node --check` y JSON-LD antes de escribir.
 - Problema: la home esperaba `operators-top.json` (89 KB gz) además de `data/miami.json` (27 KB gz) para pintar, mientras un `prefetch` bajaba a la vez `operators-slim.json` (650 KB gz), que además se procesaba (3,3 MB) nada más pintar.
 - Home EN/ES: se pinta en cuanto llega el JSON de la zona inicial; `operators-top.json` se fusiona después sin repintar; quitado el `prefetch`; en móvil (<900 px), ahorro de datos o 2g/3g el dataset completo espera 4 s tras el primer pintado, o se pide al momento si el usuario cambia de zona o entra al buscador (`window._needFull`). En escritorio no cambia.
 - Copias previas: `index.pre-mobilefast.html`, `es-index.pre-mobilefast.html` (carpeta de trabajo de la sesión).
+
+## Tarjetas pre-pintadas en el HTML (23 dic 2026)
+- Medido en vivo: el servidor responde en ~80 ms; el retraso era que ninguna tarjeta existía hasta que el navegador bajaba el HTML, ejecutaba el JS y recibía el JSON (y solo entonces pedía las fotos).
+- `tools-data/prerender_cards.js` (jsdom): ejecuta el JS de cada página y guarda las 12 primeras tarjetas dentro del contenedor (`#cardsGrid` home, `#grid` zonas, `#cards` landings) en un bloque `<!--pre-->…<!--/pre-->`. Aplicado a 358 páginas (home EN/ES, zonas, landings). Con filtros en la URL (`?cat=`, `?zone=`, `?q=`…) un script mínimo vacía el bloque para no mostrar tarjetas que no corresponden.
+- Home EN/ES: no se muestra "Loading operators…" si ya hay tarjetas, y el primer pintado del JS no repinta si las 12 son las mismas (sin parpadeo). Zonas y landings: su JS sustituye el bloque al llegar los datos (sin cambios de JS).
+- Sin tarjetas al ejecutar (no tocadas): es/everglades-airboat-tours, es/miami-exotic-cars, es/snorkel-tours, es/sunset-cruises, es/yacht-charters.
+- **Repetir tras cambiar datos o regenerar páginas** (último paso, después de light_theme.py): `node tools-data/prerender_cards.js . --list lista.txt`. Copia previa: `bk_pre_prerender.tgz`.
