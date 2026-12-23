@@ -1459,3 +1459,10 @@ JS con `node --check` y JSON-LD antes de escribir.
 - **Tipografías:** las 32 páginas que usaban Google Fonts cargan ahora `/fonts/*.woff2` (Figtree y Bricolage Grotesque variables, licencia OFL, de @fontsource) con `@font-face` en línea (`<style id="local-fonts">`); cabecera inmutable en vercel.json. El resto del sitio nunca cargó esas fuentes (usa las del sistema).
 - **Fichas (10.636):** el calendario de FareHarbor pasa de `src` a `data-fh-src` y un script (`/*fh-defer*/`) lo carga al verse, al primer scroll/toque, con `#fh-avail`, o a los 2,5 s de terminar la carga. Si se regeneran fichas hay que repetirlo. Enlaces de referido y `asn` por moneda intactos.
 - Copias: `index.pre-speed6.html`, `bk_pre_fonts.tgz`, `bk_pre_fhdefer.tgz`.
+
+## Ajustes tras PageSpeed (23 dic 2026)
+- PageSpeed móvil de la home antes de estos ajustes: Rendimiento 92, FCP 1,2 s, LCP 1,2 s, TBT 360 ms, CLS 0, SI 1,9 s.
+- `sw.js` (v1.0.9): el service worker pre-descargaba en la primera visita `/`, `/slug-map.js` (134 KB) y el `operator.css` antiguo; ahora solo `manifest.json` y `offline.html`. Quitada la recarga forzada de la página al actualizarse el service worker (home EN).
+- Home EN/ES en móvil o conexión lenta: el catálogo completo (y el índice global de enlaces) ya no entra por temporizador a los 4 s; entra 0,6 s después del primer gesto (scroll, toque, tecla) o al cambiar de zona / buscar. Escritorio igual que antes.
+- Contraste AA: `.section-tag` y cifras con degradado más oscuros (también en `HOME` de light_theme.py). `#qvPhoto` con ancho/alto y sin `src=""`.
+- No tocado: 25 KB de imágenes, tamaño del DOM, cachés de 7 KB. Copias: `sw.pre-psi.js`, `index.pre-psi.html`, `es-index.pre-psi.html`.

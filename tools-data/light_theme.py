@@ -271,7 +271,7 @@ OVR = ('/* %s */body{background:%s;color:%s}'
 
 # Solo portada (EN/ES): barra de navegación en el flujo (ya no tapa la franja de confianza), idioma dentro de la barra,
 # hamburguesa visible entre 901 y 1100 px, y corazón / comparar abajo para no tapar las etiquetas de la foto.
-HOME = ('/* lt-home */.nav{position:sticky;display:flex;align-items:center;justify-content:center;gap:12px}'
+HOME = ('/* lt-home */.section-tag{color:#07545B}.hp-fact-value strong,.hp-authority h2{background-image:linear-gradient(135deg,#0A6B74,#07545B)!important}.nav{position:sticky;display:flex;align-items:center;justify-content:center;gap:12px}'
         '.nav-inner{flex:1 1 auto;min-width:0}.nav .lang-switch{flex:0 0 auto;margin-left:0}.hero{padding-top:36px}'
         '@media(max-width:1100px){.hamburger{display:block!important}.trust-bar{display:none}}'
         '@media(max-width:768px){.hero{padding-top:20px}}'

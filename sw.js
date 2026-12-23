@@ -9,18 +9,14 @@
  * Versionado: incrementar CACHE_NAME al cambiar lógica para invalidar.
  */
 
-const CACHE_NAME = 'mjb-v1.0.8';
+const CACHE_NAME = 'mjb-v1.0.9';
+// Solo lo imprescindible para el modo sin conexión. (Antes se pre-descargaban '/', slug-map.js de 134 KB y el operator.css antiguo en la primera visita.)
 const STATIC_ASSETS = [
-  '/',
-  '/operator.css',
   '/manifest.json',
-  '/og-image.png',
-  '/apple-touch-icon.png',
-  '/slug-map.js',
   '/offline.html'
 ];
 
-const RUNTIME_CACHE = 'mjb-runtime-v8';
+const RUNTIME_CACHE = 'mjb-runtime-v9';
 
 // Install: precache estáticos
 self.addEventListener('install', event => {
@@ -46,7 +42,7 @@ self.addEventListener('activate', event => {
     ).then(() => self.clients.claim()).then(() => {
       // Notificar a clients que el nuevo SW está activo
       return self.clients.matchAll().then(clients => {
-        clients.forEach(c => c.postMessage({type: 'SW_UPDATED', version: '1.0.8'}));
+        clients.forEach(c => c.postMessage({type: 'SW_UPDATED', version: '1.0.9'}));
       });
     })
   );
