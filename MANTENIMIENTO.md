@@ -1473,3 +1473,4 @@ JS con `node --check` y JSON-LD antes de escribir.
 - 10.609 fichas: cabecera en una línea en móvil ≤480 px (se oculta "Home"; el logo ya enlaza a la home) (`FICHA`, bloque `/* lt-ficha */`). `_ovr()` añade estos bloques al convertir páginas nuevas.
 - Pendiente de decisión: "👥 up to N" (dato de relleno `pax`) en tarjetas de landings.
 - 23 dic: quitado "👥 up to N" (dato de relleno `pax`) de las tarjetas y ventanas del mapa de 229 landings (plantilla JS y tarjetas pre-pintadas). Se dejan 19 fichas artesanales con "Capacity" propia. Copia: bk_pre_pax.tgz.
+- 23 dic (PageSpeed 2ª pasada, home móvil: 88; TBT 0 ms, SI 1,3 s, pero CLS 0,243 por el cambio de fuente al llegar las tipografías propias): en las 32 páginas con `local-fonts` se añade `preload` de las dos fuentes y `font-display:optional` (sin salto de texto; si la fuente no llega a tiempo en la primera visita se usa la del sistema).
