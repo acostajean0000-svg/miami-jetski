@@ -1474,3 +1474,9 @@ JS con `node --check` y JSON-LD antes de escribir.
 - Pendiente de decisión: "👥 up to N" (dato de relleno `pax`) en tarjetas de landings.
 - 23 dic: quitado "👥 up to N" (dato de relleno `pax`) de las tarjetas y ventanas del mapa de 229 landings (plantilla JS y tarjetas pre-pintadas). Se dejan 19 fichas artesanales con "Capacity" propia. Copia: bk_pre_pax.tgz.
 - 23 dic (PageSpeed 2ª pasada, home móvil: 88; TBT 0 ms, SI 1,3 s, pero CLS 0,243 por el cambio de fuente al llegar las tipografías propias): en las 32 páginas con `local-fonts` se añade `preload` de las dos fuentes y `font-display:optional` (sin salto de texto; si la fuente no llega a tiempo en la primera visita se usa la del sistema).
+
+## Socios de Halkidiki, Grecia (27 dic 2026)
+- Dos fichas nuevas (socio con acuerdo, reserva por WhatsApp +359 88 504 4683, sin FareHarbor): `/rent-a-boat-vourvourou-halkidiki` y `/rent-a-boat-nikiti-halkidiki`. Generadas con `tools-data/gen_greece_partners.py` (idempotente) a partir de los datos publicados en rentaboatvourvourou.com y rentaboatnikiti.com: 4 barcos desde €70/€85/€170/€220 medio día, sin licencia hasta 30 hp, temporada 1 may–15 oct, depósito €100/€300, combustible aparte.
+- Datos: ids `gr1`, `gr2`, zona `halkidiki`, cat `boat`, `price: 0` (precios en euros → "See prices") en operators.json y operators-slim.json; slug-map.js; sitemaps/static.xml. Sin valoraciones ni reseñas (no hay datos reales). Imagen: la ilustración og del socio (no tienen fotos en esas páginas).
+- El mensaje de WhatsApp lleva "(via MiamiJetskiBoatRentals.com)" para que el socio identifique el origen.
+- No hay página de zona ni pestaña "Halkidiki" en la home; aparecen en "All destinations" y en el buscador. Si se regeneran datos desde FareHarbor, volver a ejecutar el script. Copia: bk_pre_greece.tgz.
