@@ -267,6 +267,7 @@ OVR = ('/* %s */body{background:%s;color:%s}'
        '.teal,.logo span,.nav-logo span,.hl{color:%s}h1,h2,h3,h4{letter-spacing:-.01em}'
        '.fh-modal-close,.fh-modal-title{color:#fff!important}.fh-modal-foot{background:%s!important;color:%s!important}.fh-modal-foot a{color:%s!important}#fhUnavailable,#fhUnavailable h3,#fhUnavailable p{color:%s!important}'
        '.nearme-btn,.near-btn,.near-me-btn{background:%s!important;background-image:none!important;color:#fff!important;box-shadow:0 3px 14px rgba(10,107,116,.3)!important}'
+       '.lg-x{font:inherit;color:inherit}@media(max-width:560px){.lg-x{display:none}}'
        'img{background-color:transparent}') % (MARK, SAND, INK, CORAL, CORAL, CORALD, SEA, SEA, INK, SEA, SEA, SAND, INK, SEA, INK, SEA)
 
 # Solo portada (EN/ES): barra de navegación en el flujo (ya no tapa la franja de confianza), idioma dentro de la barra,
@@ -283,6 +284,9 @@ HOME = ('/* lt-home */.hero-cta{display:inline-flex;align-items:center;gap:8px;b
 
 FICHA = '/* lt-ficha */@media(max-width:480px){nav .nav-logo{font-size:.95rem;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}nav .nav-links{gap:12px;font-size:.8rem;white-space:nowrap;flex:0 0 auto}nav .nav-links a:first-child{display:none}}'   # cabecera de las fichas en una sola línea en móvil
 LANDING = '/* lt-landing */.card .tag{background:rgba(255,255,255,.94)!important;color:#0B1B2B!important;box-shadow:0 2px 8px rgba(7,28,44,.18)}.price-pill{background:#fff!important;border-color:rgba(11,27,43,.18)!important;color:#0B1B2B!important}'
+
+
+LOCAL_FONTS = '<link rel="preload" as="font" type="font/woff2" href="/fonts/figtree-latin-wght-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" crossorigin><style id="local-fonts" data-all="1">@font-face{font-family:\'Figtree\';font-style:normal;font-display:optional;font-weight:300 900;src:url(/fonts/figtree-latin-wght-normal.woff2) format(\'woff2\');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:\'Figtree\';font-style:normal;font-display:optional;font-weight:300 900;src:url(/fonts/figtree-latin-ext-wght-normal.woff2) format(\'woff2\');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:\'Bricolage Grotesque\';font-style:normal;font-display:optional;font-weight:200 800;src:url(/fonts/bricolage-grotesque-latin-wght-normal.woff2) format(\'woff2\');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:\'Bricolage Grotesque\';font-style:normal;font-display:optional;font-weight:200 800;src:url(/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format(\'woff2\');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}html body{font-family:\'Figtree\',-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif}html body h1,html body h2,html body h3,html body .nav-logo,html body .logo{font-family:\'Bricolage Grotesque\',\'Figtree\',-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif}</style>'   # tipografías propias en todas las páginas
 
 
 def _ovr(t):
@@ -312,13 +316,13 @@ def convert(t, kind='html', V0=None):
     if MARK in t: return t
     if MARK1 in t:                                      # ya convertida con la v1: solo reparar y actualizar la hoja de overrides
         t = repair(t, kind, V0)
-        if kind == 'html': t = re.sub(r'<style id="light-theme-overrides">.*?</style>', lambda m: '<style id="light-theme-overrides">' + _ovr(t) + '</style>', t, count=1, flags=re.S)
+        if kind == 'html': t = re.sub(r'<style id="light-theme-overrides">.*?</style>', lambda m: ('' if 'id="local-fonts"' in t else LOCAL_FONTS) + '<style id="light-theme-overrides">' + _ovr(t) + '</style>', t, count=1, flags=re.S)
         elif kind == 'css': t = re.sub(r'\n/\* light-theme-v1 \*/body\{[^\n]*\n?\s*$', lambda m: '\n' + OVR + '\n', t, count=1)
         return t.replace(MARK1, MARK)
     if kind == 'html' and light_origin(t):              # plantilla que ya era clara: solo tipografías, tinta en vez de negro y botones coral
         t = _fonts(t).replace('#0a0a0a', INK).replace('#0A0A0A', INK)
         t = repair(t, kind, V0, inline_only=True)       # solo estilos en línea (enlaces celestes sobre blanco, etc.)
-        return t.replace('</head>', '<style id="light-theme-overrides">' + _ovr(t) + '</style></head>', 1) if '</head>' in t else t
+        return t.replace('</head>', ('' if 'id="local-fonts"' in t else LOCAL_FONTS) + '<style id="light-theme-overrides">' + _ovr(t) + '</style></head>', 1) if '</head>' in t else t
     DARKSET = set(DARK_BG)
 
     def chunk(pos_s, pos_e):
@@ -394,7 +398,7 @@ def convert(t, kind='html', V0=None):
     if kind == 'html':
         t = re.sub(r'(<meta name="theme-color" content=")[^"]*', r'\1' + SAND, t)
         t = re.sub(r'(<meta name="color-scheme" content=")[^"]*', r'\1light', t)
-        if '</head>' in t: t = t.replace('</head>', '<style id="light-theme-overrides">' + _ovr(t) + '</style></head>', 1)
+        if '</head>' in t: t = t.replace('</head>', ('' if 'id="local-fonts"' in t else LOCAL_FONTS) + '<style id="light-theme-overrides">' + _ovr(t) + '</style></head>', 1)
     elif kind == 'css':
         t = t + '\n' + OVR + '\n'
     else:

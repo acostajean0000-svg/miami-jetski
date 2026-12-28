@@ -74,7 +74,7 @@ for z, zpage in zone_page.items():
 <link rel="preconnect" href="https://cdn.filestackcontent.com"><link rel="preconnect" href="https://fareharbor.com">
 %s%s%s%s%s
 </head><body>
-<nav><a href="/" class="nav-logo">💧 Florida<span>WaterSports</span></a><a href="/" aria-label="Home" style="display:inline-flex;align-items:center;gap:5px;background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.3);color:#00d2ff;padding:6px 14px;border-radius:50px;font-size:.82rem;font-weight:700;text-decoration:none">🏠 Home</a></nav>
+<nav><a href="/" class="nav-logo">🌊 Miami<span>Jetski</span><b class="lg-x"> &amp; Boat Rentals</b></a><a href="/" aria-label="Home" style="display:inline-flex;align-items:center;gap:5px;background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.3);color:#00d2ff;padding:6px 14px;border-radius:50px;font-size:.82rem;font-weight:700;text-decoration:none">🏠 Home</a></nav>
 <div class="bc"><a href="/">Home</a><span class="sep">›</span><a href="/%s">%s Activities</a><span class="sep">›</span><span>Page %d</span></div>
 <main>
 <section class="hero"><h1>%s Activities — Page %d of %d</h1><p>Operators %d–%d of <strong>%d</strong> verified operators in %s, ranked by rating and reviews. <a href="/%s">Back to all %s activities, map and filters →</a></p></section>
@@ -82,7 +82,7 @@ for z, zpage in zone_page.items():
 <div class="grid">%s</div>
 %s
 </main>
-<footer><p>© 2026 <a href="/">FloridaWaterSports</a> · <a href="/%s">%s</a> · page %d of %d</p></footer>
+<footer><p>© 2026 <a href="/">Miami Jetski &amp; Boat Rentals</a> · <a href="/%s">%s</a> · page %d of %d</p></footer>
 %s%s
 </body></html>''' % (esc(title), esc(desc), url, prev, nxt, esc(title), esc(desc), url, DOM,
                       gl.CSS, PAG_CSS, gl.MODAL_CSS, gl.GTAG, gl.TRACK,

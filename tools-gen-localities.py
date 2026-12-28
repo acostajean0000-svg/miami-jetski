@@ -161,7 +161,7 @@ def build(loc, items):
 <link rel="preconnect" href="https://cdn.filestackcontent.com"><link rel="preconnect" href="https://fareharbor.com">
 %s%s%s%s
 </head><body>
-<nav><a href="/" class="nav-logo">💧 Florida<span>WaterSports</span></a><a href="/" aria-label="Home" style="display:inline-flex;align-items:center;gap:5px;background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.3);color:#00d2ff;padding:6px 14px;border-radius:50px;font-size:.82rem;font-weight:700;text-decoration:none">🏠 Home</a></nav>
+<nav><a href="/" class="nav-logo">🌊 Miami<span>Jetski</span><b class="lg-x"> &amp; Boat Rentals</b></a><a href="/" aria-label="Home" style="display:inline-flex;align-items:center;gap:5px;background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.3);color:#00d2ff;padding:6px 14px;border-radius:50px;font-size:.82rem;font-weight:700;text-decoration:none">🏠 Home</a></nav>
 <div class="trust-strip" role="region" aria-label="Trust indicators"><div class="trust-item">🛡️ <b>Verified</b> Operators</div><div class="trust-item">🔒 <b>Secure</b> via FareHarbor</div><div class="trust-item">✓ <b>Free</b> Cancellation*</div><div class="trust-item">⚡ <b>Instant</b> Confirmation</div></div>
 <div class="bc"><a href="/">Home</a>%s<span class="sep">›</span><span>%s</span></div>
 <main>
@@ -173,7 +173,7 @@ def build(loc, items):
 %s
 <h2>Frequently asked questions</h2><div class="faq">%s</div>
 </main>
-<footer><p>© 2026 <a href="/">FloridaWaterSports</a> · %d+ operators in %s%s</p></footer>
+<footer><p>© 2026 <a href="/">Miami Jetski &amp; Boat Rentals</a> · %d+ operators in %s%s</p></footer>
 %s%s
 </body></html>''' % (
         esc(title), esc(desc), url, url, url, esc(title), esc(desc), url, esc(og), esc(title), esc(desc), esc(og),

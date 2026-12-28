@@ -4,6 +4,8 @@ name: FareHarbor availability check
 
 on:
   workflow_dispatch: {}
+  schedule:
+    - cron: '0 7 3 * *'   # día 3 de cada mes, 07:00 UTC (automático; también se puede lanzar a mano)
 
 permissions:
   contents: read
