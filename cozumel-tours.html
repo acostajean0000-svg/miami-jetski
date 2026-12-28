@@ -207,7 +207,7 @@ function renderCards(list){
       '<div class="body">'+
       '<div class="nm">'+esc(o.name).slice(0,70)+'</div>'+
       '<div class="loc">📍 '+esc(o.zl||'Cozumel')+'</div>'+
-      '<div class="row"><span class="rt">⭐ '+(o.rating||'4.6')+' ('+(o.reviews||'100')+'+)</span><span class="pr">'+(o.price?'$'+o.price:(o.pl||'See prices'))+'</span></div>'+
+      '<div class="row"><span class="rt">'+(o.rating?'⭐ '+o.rating+(o.reviews?' ('+o.reviews+'+)':''):'')+'</span><span class="pr">'+(o.price?'$'+o.price:(o.pl||'See prices'))+'</span></div>'+
       '<a class="btn btn-book" href="'+esc(bookUrl(o))+'" target="_blank" rel="noopener" data-fh-price="'+(o.price||100)+'" onclick="event.stopPropagation();if(window.gtag)gtag(\'event\',\'lp_book\',{op:\''+esc(o.id)+'\',value:'+(o.price||100)+',currency:\'USD\'});if(window.gtag)gtag(\'event\',\'conversion\',{send_to:\'AW-16509204378/Od7PCNePlKAcEJrvmcA9\',value:'+(o.price||100)+',currency:\'USD\'})">⚡ Book Now →</a>'+
       '</div></div>';
   }).join('');
@@ -235,7 +235,7 @@ function makePin(o){
   var dir='https://www.google.com/maps/dir/?api=1&destination='+o.lat+','+o.lng;
   var html='<div class="lp-pop">'+(o.photo?'<img src="'+esc(o.photo)+'" alt="" loading="lazy" decoding="async">':'')+
     '<div class="b"><div class="nm">'+esc(o.name).slice(0,70)+'</div>'+
-    '<div class="meta"><span class="rt">⭐ '+(o.rating||'4.6')+' ('+(o.reviews||'100')+'+)</span><span class="pr">'+(o.price?'$'+o.price:(o.pl||'See prices'))+'</span></div>'+
+    '<div class="meta"><span class="rt">'+(o.rating?'⭐ '+o.rating+(o.reviews?' ('+o.reviews+'+)':''):'')+'</span><span class="pr">'+(o.price?'$'+o.price:(o.pl||'See prices'))+'</span></div>'+
     '<div class="loc">📍 '+esc(o.zl||'Cozumel')+'</div>'+
     '<div class="acts"><a class="book" href="'+esc(bookUrl(o))+'" target="_blank" rel="noopener" data-fh-price="'+(o.price||100)+'" onclick="if(window.gtag)gtag(\'event\',\'lp_book_pin\',{op:\''+esc(o.id)+'\',value:'+(o.price||100)+',currency:\'USD\'});if(window.gtag)gtag(\'event\',\'conversion\',{send_to:\'AW-16509204378/Od7PCNePlKAcEJrvmcA9\',value:'+(o.price||100)+',currency:\'USD\'})">⚡ Book Now</a>'+
     '<a class="dir" href="'+dir+'" target="_blank" rel="noopener" title="Directions">🧭</a></div></div></div>';

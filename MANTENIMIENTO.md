@@ -1496,3 +1496,10 @@ JS con `node --check` y JSON-LD antes de escribir.
 ## Español: cancelación gratis y textos mezclados (28 dic 2026)
 - "Cancelación Gratis*" → "Cancelación según operador" en la franja de 81 páginas ES; quedaban además 41 páginas (EN/ES) con promesas de cancelación gratis en fichas artesanales, metas, FAQ y blog: sustituidas por textos neutros. No se tocan las dos páginas de XTREME (política propia del operador). Copia: bk_pre_cancel2.tgz.
 - Las 5 landings ES arregladas el día 27 (snorkel-tours, sunset-cruises, yacht-charters, everglades-airboat-tours, miami-exotic-cars) tenían párrafos, títulos y listas en inglés: traducidos. En yacht-charters se quitaron los rangos de precio sin verificar ($1,200 / $3,500-$8,500). Copia: bk_pre_es5.tgz.
+
+## Raccoon Island Jet Ski Adventure (28 dic 2026)
+- Revisadas las actividades de jetskirentalmiamibeach.com: el jet ski (FareHarbor 326919 = js225) y el producto 544138 (to1413, "Jet Boat Party Tours" $450 en datos; en ese sitio se enlaza como Jet Car $300 — pendiente de aclarar) ya estaban. Faltaba el producto nuevo **783229 "Raccoon Island Jet Ski Adventure"** (confirmado por el dueño con captura de FareHarbor).
+- `tools-data/add_raccoon_island.py` (idempotente): ficha `/raccoon-island-jet-ski-adventure-miami` (clonada de js225, sin valoraciones), operador `js274` (jetski, miami, $180) en operators.json, operators-slim.json, data/miami.json, data/miami-jetski.json, slug-map(.js y /miami.js), sitemap zone-miami. Foto: la de su propio sitio. Coordenadas aproximadas de la isla (la dirección de salida se muestra al reservar).
+- Hub de jet ski (EN/ES) regenerado con seo_jetski_miami(.es).py: 20 operadores. Los dos scripts aceptan ahora el bloque `<!--pre-->` dentro de `#cards`.
+- 229 landings: la tarjeta mostraba "⭐ 4.6 (100+)" inventado cuando el operador no tenía valoración; ahora solo se muestra si existe. Tarjetas pre-pintadas regeneradas. Pendiente lo mismo ("4.7" / "100+" por defecto) en los comparadores y ventanas del mapa de la home y las páginas de zona.
+- Copia: bk_pre_raccoon.tgz.

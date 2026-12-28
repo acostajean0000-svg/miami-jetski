@@ -120,7 +120,7 @@ t = re.sub(r'<h1>.*?</h1>', '<h1>Alquiler de Jet Ski en <span class="hl">Miami</
 t = re.sub(r'(<p class="sub">)[^<]*(</p>)', r'\g<1>Compara %d operadores de jet ski verificados en Biscayne Bay, Miami Beach, Haulover y Key Biscayne — precios en vivo desde %s y reserva online inmediata.\2' % (N, money(lo)), t, 1)
 # tabla + guía tras las tarjetas
 t = re.sub(r'<!-- SEO-JS:compare -->.*?<!-- /SEO-JS:compare -->|<!-- SEO-JS:guide -->.*?<!-- /SEO-JS:guide -->', '', t, flags=re.S)
-m = re.search(r'<div class="grid" id="cards"></div>\s*</div></section>', t)
+m = re.search(r'<div class="grid" id="cards">(?:<!--pre-->.*?<!--/pre-->)?</div>\s*</div></section>', t, re.S)
 assert m
 t = t[:m.end()] + '\n' + COMPARE + '\n' + GUIDE + t[m.end():]
 # sección "Where these... based"
