@@ -1492,3 +1492,7 @@ JS con `node --check` y JSON-LD antes de escribir.
 - **Automatización:** `fh-price-sync.yml` el día 1 y `fh-availability.yml` el día 3 de cada mes (07:00 UTC). Solo generan los archivos; aplicarlos al sitio sigue siendo manual (fh_apply_data → fh_apply_availability → apply_local_prices → pin_partners → generadores → fh_apply_html → light_theme → prerender_cards).
 - **Tipografía única:** `local-fonts` (Figtree + Bricolage, precarga, `font-display:optional`) en las 11.395 páginas que no lo tenían; `LOCAL_FONTS` en light_theme.py.
 - Tarjetas pre-pintadas regeneradas en 363 páginas. Validado: JS/JSON-LD de 11.418 páginas, 154.229 enlaces internos, contraste en 8 plantillas.
+
+## Español: cancelación gratis y textos mezclados (28 dic 2026)
+- "Cancelación Gratis*" → "Cancelación según operador" en la franja de 81 páginas ES; quedaban además 41 páginas (EN/ES) con promesas de cancelación gratis en fichas artesanales, metas, FAQ y blog: sustituidas por textos neutros. No se tocan las dos páginas de XTREME (política propia del operador). Copia: bk_pre_cancel2.tgz.
+- Las 5 landings ES arregladas el día 27 (snorkel-tours, sunset-cruises, yacht-charters, everglades-airboat-tours, miami-exotic-cars) tenían párrafos, títulos y listas en inglés: traducidos. En yacht-charters se quitaron los rangos de precio sin verificar ($1,200 / $3,500-$8,500). Copia: bk_pre_es5.tgz.
